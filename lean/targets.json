@@ -24,6 +24,30 @@
           "value": "该问题询问连通图中各顶点的安全数都相等时，自同构群是否必在顶点集上传递地作用。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness excludes the empty graph. A singleton has no distinct opponent, so the antecedent is vacuous, and the identity automorphism meets the conclusion.",
+        "correspondence": {
+          "conclusion": "For every ordered pair of vertices there is an automorphism of the whole graph taking the first vertex to the second.",
+          "correspondence": "The subtype cardinalities give the closer counts, the integer difference gives the margin, and a lower bound with a witness gives each minimum. A shared minimum on every distinct pair gives a full maximizing set.",
+          "definitions": "Page one gives the graph and distance conventions, page two defines vertex transitivity, and page three defines the strict closer sets, signed margin, security number and security center.",
+          "hypotheses": "The graph is finite, simple, connected and undirected. Its security center covers all vertices, expressed through pairwise equality of their attained security numbers.",
+          "reviewer": "site-review-daadXY3ehE2FfTi3-RpP4nGTWvpUrz3sgjOqj2WMdro",
+          "scope": "The frozen target expresses the converse that Pandey and Patra explicitly ask on page four. It ranges over all finite orders and retains the source question in the affirmative direction.",
+          "source_statement": "Question Two dot Fifteen on page four of the fixed preprint asks whether a connected graph with security center equal to its whole vertex set must be vertex transitive."
+        },
+        "dependencies": "The frozen source imports Mathlib for finite ordinals, simple graphs, graph distance, cardinality, integers and graph isomorphisms. Its definitions of the comparison and minimum are local to the proposition.",
+        "domains": "Finite ordinals cover the vertex sets of all finite graphs up to relabeling. The Mathlib simple graph and connectedness supply the remaining domain conditions from page one.",
+        "evidence": {
+          "audit_sha256": "8283219e67f41d6aec60a7e7c9f87861de53d9c68649123c17ed3e6636ca6706",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b6a5f2939018c9645ff438e709b6f415d7bf8424be85e73a00da2b212068e59e"
+        },
+        "nonvacuity": "The graph consisting of one edge and its two endpoints is connected and gives each endpoint an attained minimum of zero. The full center premise is therefore realizable.",
+        "preparer": "site-publication-9415fda906c0f4d6bd42fa6c51e54cd22e4a0f52",
+        "reviewer": "site-review-daadXY3ehE2FfTi3-RpP4nGTWvpUrz3sgjOqj2WMdro",
+        "source_sha256": "a88b2c1082ef68ec9c4b883f2460cff15851938ab1c812a6315e608d5cb20217",
+        "target_digest": "0b84afcd81dab9c561efed2f6738b4c0ce6dfb04cf60e708cf857f8ec199c162"
+      },
       "source": {
         "authors": [
           "Dinesh Pandey",
@@ -35,7 +59,7 @@
         "revision": "9415fda906c0f4d6bd42fa6c51e54cd22e4a0f52",
         "sha256": "a88b2c1082ef68ec9c4b883f2460cff15851938ab1c812a6315e608d5cb20217"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b84afcd81dab9c561efed2f6738b4c0ce6dfb04cf60e708cf857f8ec199c162"
     }
   }
