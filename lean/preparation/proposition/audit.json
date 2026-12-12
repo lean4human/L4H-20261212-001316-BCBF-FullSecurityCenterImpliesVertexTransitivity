@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The connectedness premise implies a nonempty vertex set. The singleton graph remains covered by the outer binders.",
+      "clause": "graph-domain",
+      "conclusion": "Every finite connected graph can be relabeled on the finite ordinal of its order, preserving the distances and automorphisms in the question.",
+      "definitions": "A Mathlib simple graph is undirected and loopless. Graph distance is the length of a shortest walk between vertices.",
+      "dependencies": "The domain and distance use Mathlib simple graphs and finite ordinals. The manuscript adopts the conventions of the opening page.",
+      "hypotheses": "Connectedness is required before any local definition or subsequent implication can be used.",
+      "nonvacuity": "The outer domain contains the connected graph with two vertices and one edge, as well as graphs of arbitrarily large finite order.",
+      "quantifiers": "The outer binders range over every natural number and every simple graph on the finite vertex set of that size.",
+      "scope_and_credit": "The first page of the fixed preprint supplies this domain and the shortest path convention for the question posed by Pandey and Patra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equidistant vertices meet neither strict inequality. Comparisons of a contestant against itself are absent from the minima.",
+      "clause": "strict-closer-count",
+      "conclusion": "The cardinality of the subtype is the number of vertices on the first side of the manuscript comparison.",
+      "definitions": "The left hand distance runs from the counted vertex to the first contestant, and the right hand distance runs to the second.",
+      "dependencies": "The definition uses Mathlib graph distance and the cardinality of a subtype of the finite vertex set.",
+      "hypotheses": "Connectedness gives a finite shortest path between each pair of vertices. The inequality is strict and applies to every counted vertex.",
+      "nonvacuity": "In the connected graph with two vertices, each contestant is counted on its own side when facing the other vertex.",
+      "quantifiers": "For each ordered pair of contestants the subtype ranges over every vertex of the graph, including the contestants themselves.",
+      "scope_and_credit": "Page three defines the closer sets in the security center subsection, which credits Slater for the security center.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal counts produce zero. Equidistant vertices contribute to neither count and hence have no effect on the difference.",
+      "clause": "signed-margin",
+      "conclusion": "The count of vertices strictly nearer the first contestant is reduced by the count strictly nearer the second contestant.",
+      "definitions": "Each count is cast to an integer before subtraction, so differences can be negative and exchanging contestants reverses the sign.",
+      "dependencies": "This clause uses the two strict closer counts and subtraction in the integers supplied by Mathlib.",
+      "hypotheses": "The comparison is evaluated for distinct contestants when constructing each security number, as on page three.",
+      "nonvacuity": "In the connected graph with two vertices the two counts are both one, so the difference is zero in either order.",
+      "quantifiers": "For each ordered pair the definition takes the cardinalities for that order and for the order with the contestants exchanged.",
+      "scope_and_credit": "The signed difference on page three defines the local score used in the question of Pandey and Patra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one there is no different opponent. The full antecedent only calls this predicate for distinct pairs, so no minimum of an empty set is imposed.",
+      "clause": "attained-minimum",
+      "conclusion": "An integer satisfying both clauses equals the manuscript security number whenever the opponent set is nonempty.",
+      "definitions": "A lower bound attained by an opponent is exactly the minimum of the directed integer margins over the opponent set.",
+      "dependencies": "The minimum uses the signed margin above and finiteness of the set of vertices different from the contestant.",
+      "hypotheses": "Both conjuncts use the margin with the current contestant first and require the opponent to be a different vertex.",
+      "nonvacuity": "Every contestant in a graph of order at least two has an opponent, and a finite nonempty set of integer margins attains its minimum.",
+      "quantifiers": "For every contestant the bound applies to every different opponent, and the attainment conjunct supplies at least one different opponent.",
+      "scope_and_credit": "The minimum is the security number defined in the security center subsection on page three of the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distinct pair antecedent holds vacuously for a singleton. Its sole vertex satisfies the conclusion by the identity automorphism.",
+      "clause": "full-security-center",
+      "conclusion": "The hypothesis of the implication expresses that the full vertex set attains the maximum security number.",
+      "definitions": "Each security number is unique by the attained lower bound characterization, so any integers found for different pairs agree whenever compared at a shared vertex.",
+      "dependencies": "This equivalence relies on the attained minimum predicate and finiteness and nonemptiness of the opponent set at order at least two.",
+      "hypotheses": "For at least two vertices, all vertices maximize the security number exactly when those numbers coincide pairwise.",
+      "nonvacuity": "The connected graph with two vertices has a shared minimum of zero and realizes the antecedent for each distinct ordered pair.",
+      "quantifiers": "Every pair of distinct vertices must admit a shared security number, with existence of the integer placed inside the pair quantifiers.",
+      "scope_and_credit": "The hypothesis comes from Question Two dot Fifteen on page four and the maximum defining the security center on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertices are included in the conclusion and admit the identity automorphism. That witness also settles every pair on the singleton.",
+      "clause": "vertex-transitivity",
+      "conclusion": "Applying the chosen automorphism to the first vertex gives the second vertex, which is the source definition of vertex transitivity.",
+      "definitions": "An isomorphism from the graph to itself is an adjacency preserving vertex bijection, that is, a graph automorphism.",
+      "dependencies": "The object used for the witness is Mathlib graph isomorphism applied to two copies of the same entire graph.",
+      "hypotheses": "The automorphism requirement follows the connectedness and full security center hypotheses in the frozen implication.",
+      "nonvacuity": "For a two vertex graph with one edge, the identity and the swap realize all ordered pairs when the hypothesis holds.",
+      "quantifiers": "For every ordered pair of vertices there exists a graph automorphism sending the first to the second. The witness can depend on the pair.",
+      "scope_and_credit": "Page two gives the automorphism formulation and page four asks for this conclusion in Question Two dot Fifteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b6a5f2939018c9645ff438e709b6f415d7bf8424be85e73a00da2b212068e59e",
+  "repository": "lean4human/L4H-20261212-001316-BCBF-FullSecurityCenterImpliesVertexTransitivity",
+  "reviewer_operation": "site-review-daadXY3ehE2FfTi3-RpP4nGTWvpUrz3sgjOqj2WMdro",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the entire original question. They account for the graph domain and distance on page one, the directed comparisons and attained minima on page three, the full security center hypothesis on page four, and the graph automorphism conclusion defined on page two. The singleton case respects the domain and is settled by the identity. The manuscript and Lean preserve the direction of Question Two dot Fifteen.",
+  "source_digest": "a88b2c1082ef68ec9c4b883f2460cff15851938ab1c812a6315e608d5cb20217",
+  "target_id": "proposition"
+}

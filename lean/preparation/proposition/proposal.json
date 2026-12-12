@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple connected undirected graph with vertex set $V(G)$ and shortest-path distance $d$.",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For distinct vertices $u,v\\in V(G)$, define\n$$\nV_{uv}=\\{x\\in V(G)\\mid d(x,u)<d(x,v)\\},\\qquad",
+      "id": "strict-closer-count",
+      "lean_fragment": "    let closerCount : Fin n → Fin n → ℕ := fun u v =>\n      Nat.card {x : Fin n // G.dist x u < G.dist x v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "V_{uv}=\\{x\\in V(G)\\mid d(x,u)<d(x,v)\\},\\qquad\ng(u,v)=|V_{uv}|-|V_{vu}|.\n$$",
+      "id": "signed-margin",
+      "lean_fragment": "    let margin : Fin n → Fin n → ℤ := fun u v =>\n      Int.ofNat (closerCount u v) - Int.ofNat (closerCount v u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each vertex $u$, its security number is\n$$\ns(u)=\\min_{v\\in V(G)\\setminus\\{u\\}} g(u,v).\n$$",
+      "id": "attained-minimum",
+      "lean_fragment": "    let hasSecurityNumber : Fin n → ℤ → Prop := fun u value =>\n      (∀ w, w ≠ u → value ≤ margin u w) ∧\n        ∃ w, w ≠ u ∧ margin u w = value",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The security center $S(G)$ consists of all vertices that maximize $s$. If $S(G)=V(G)$, must $G$ be vertex transitive?",
+      "id": "full-security-center",
+      "lean_fragment": "    (∀ u v, u ≠ v → ∃ value, hasSecurityNumber u value ∧ hasSecurityNumber v value) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "That is, for every pair of vertices $u$ and $v$, must there be a graph automorphism $\\sigma$ with $\\sigma(u)=v$?",
+      "id": "vertex-transitivity",
+      "lean_fragment": "      ∀ u v, ∃ σ : SimpleGraph.Iso G G, σ u = v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9415fda906c0f4d6bd42fa6c51e54cd22e4a0f52",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the converse asked by the authors. It counts strictly closer vertices, uses a signed difference, encodes each attained minimum, and asks for an automorphism between any chosen pair.",
+      "credit": "Dinesh Pandey and Kamal Lochan Patra posed Question Two dot Fifteen in the first version of Some new central parts of connected graphs. They credit P. J. Slater with introducing the security center in Maximin Facility Location.",
+      "motivation": "A security center ranks vertices by their worst result in pairwise distance comparisons. The question asks whether a tie across the whole graph forces symmetry between every pair of vertices.",
+      "statement": "Let $G$ be a finite simple connected undirected graph with vertex set $V(G)$ and shortest-path distance $d$. For distinct vertices $u,v\\in V(G)$, define\n$$\nV_{uv}=\\{x\\in V(G)\\mid d(x,u)<d(x,v)\\},\\qquad\ng(u,v)=|V_{uv}|-|V_{vu}|.\n$$\nFor each vertex $u$, its security number is\n$$\ns(u)=\\min_{v\\in V(G)\\setminus\\{u\\}} g(u,v).\n$$\nThe security center $S(G)$ consists of all vertices that maximize $s$. If $S(G)=V(G)$, must $G$ be vertex transitive? That is, for every pair of vertices $u$ and $v$, must there be a graph automorphism $\\sigma$ with $\\sigma(u)=v$?",
+      "title": "Does a full security center imply vertex transitivity?"
+    },
+    "zh": {
+      "contribution": "冻结命题表达作者提出的逆向问题。它统计严格较近的顶点，以整数作差并刻画可达的最小值，最后要求任意两点之间存在相应的图自同构。",
+      "credit": "问题二点十五由 Dinesh Pandey 与 Kamal Lochan Patra 在《连通图的若干新的中心部分》预印本首版提出。作者注明安全中心由 P. J. Slater 在《极大极小设施选址》中引入。",
+      "motivation": "安全中心按顶点在两两距离比较中的最差结果评定。原题询问全图各顶点的安全数相等是否足以推出任意两点之间的对称性。",
+      "statement": "设 $G$ 是有限简单连通无向图，顶点集为 $V(G)$，最短路距离为 $d$。对于不同的顶点 $u,v\\in V(G)$，定义\n$$\nV_{uv}=\\{x\\in V(G)\\mid d(x,u)<d(x,v)\\},\\qquad\ng(u,v)=|V_{uv}|-|V_{vu}|.\n$$\n顶点 $u$ 的安全数为\n$$\ns(u)=\\min_{v\\in V(G)\\setminus\\{u\\}} g(u,v).\n$$\n安全中心 $S(G)$ 是使 $s$ 取到最大值的全体顶点。若 $S(G)=V(G)$，问 $G$ 是否必为顶点传递图？也就是说，对任意顶点 $u$ 和 $v$，是否必存在图自同构 $\\sigma$ 使得 $\\sigma(u)=v$？",
+      "title": "安全中心覆盖全体顶点时，图必是顶点传递的吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001316-BCBF-FullSecurityCenterImpliesVertexTransitivity",
+  "review_scope": {
+    "boundary_cases": "Connectedness excludes the empty graph. A singleton has no distinct opponent, so the antecedent is vacuous, and the identity automorphism meets the conclusion.",
+    "correspondence": {
+      "conclusion": "For every ordered pair of vertices there is an automorphism of the whole graph taking the first vertex to the second.",
+      "correspondence": "The subtype cardinalities give the closer counts, the integer difference gives the margin, and a lower bound with a witness gives each minimum. A shared minimum on every distinct pair gives a full maximizing set.",
+      "definitions": "Page one gives the graph and distance conventions, page two defines vertex transitivity, and page three defines the strict closer sets, signed margin, security number and security center.",
+      "hypotheses": "The graph is finite, simple, connected and undirected. Its security center covers all vertices, expressed through pairwise equality of their attained security numbers.",
+      "reviewer": "site-review-daadXY3ehE2FfTi3-RpP4nGTWvpUrz3sgjOqj2WMdro",
+      "scope": "The frozen target expresses the converse that Pandey and Patra explicitly ask on page four. It ranges over all finite orders and retains the source question in the affirmative direction.",
+      "source_statement": "Question Two dot Fifteen on page four of the fixed preprint asks whether a connected graph with security center equal to its whole vertex set must be vertex transitive."
+    },
+    "dependencies": "The frozen source imports Mathlib for finite ordinals, simple graphs, graph distance, cardinality, integers and graph isomorphisms. Its definitions of the comparison and minimum are local to the proposition.",
+    "domains": "Finite ordinals cover the vertex sets of all finite graphs up to relabeling. The Mathlib simple graph and connectedness supply the remaining domain conditions from page one.",
+    "nonvacuity": "The graph consisting of one edge and its two endpoints is connected and gives each endpoint an attained minimum of zero. The full center premise is therefore realizable.",
+    "preparer": "site-publication-9415fda906c0f4d6bd42fa6c51e54cd22e4a0f52",
+    "reviewer": "site-review-daadXY3ehE2FfTi3-RpP4nGTWvpUrz3sgjOqj2WMdro",
+    "source_sha256": "a88b2c1082ef68ec9c4b883f2460cff15851938ab1c812a6315e608d5cb20217",
+    "target_digest": "0b84afcd81dab9c561efed2f6738b4c0ce6dfb04cf60e708cf857f8ec199c162"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dinesh Pandey",
+      "Kamal Lochan Patra"
+    ],
+    "locator": "Section Two, subsection Three. Question Two dot Fifteen on page four, with the security center definition on page three.",
+    "path": "README.md",
+    "prior_credit": "Dinesh Pandey and Kamal Lochan Patra posed the question. They credit the introduction of the security center to P. J. Slater in Maximin Facility Location.",
+    "revision": "9415fda906c0f4d6bd42fa6c51e54cd22e4a0f52",
+    "sha256": "a88b2c1082ef68ec9c4b883f2460cff15851938ab1c812a6315e608d5cb20217"
+  },
+  "source_digest": "a88b2c1082ef68ec9c4b883f2460cff15851938ab1c812a6315e608d5cb20217",
+  "sources": {
+    "README.md": {
+      "sha256": "a88b2c1082ef68ec9c4b883f2460cff15851938ab1c812a6315e608d5cb20217"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected →\n    let closerCount : Fin n → Fin n → ℕ := fun u v =>\n      Nat.card {x : Fin n // G.dist x u < G.dist x v}\n    let margin : Fin n → Fin n → ℤ := fun u v =>\n      Int.ofNat (closerCount u v) - Int.ofNat (closerCount v u)\n    let hasSecurityNumber : Fin n → ℤ → Prop := fun u value =>\n      (∀ w, w ≠ u → value ≤ margin u w) ∧\n        ∃ w, w ≠ u ∧ margin u w = value\n    (∀ u v, u ≠ v → ∃ value, hasSecurityNumber u value ∧ hasSecurityNumber v value) →\n      ∀ u v, ∃ σ : SimpleGraph.Iso G G, σ u = v\n",
+    "state": "preparing",
+    "target_digest": "0b84afcd81dab9c561efed2f6738b4c0ce6dfb04cf60e708cf857f8ec199c162"
+  },
+  "target_id": "proposition"
+}
