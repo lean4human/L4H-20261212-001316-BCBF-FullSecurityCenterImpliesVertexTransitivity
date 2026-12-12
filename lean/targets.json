@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001316-BCBF-FullSecurityCenterImpliesVertexTransitivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple connected undirected graph with vertex set $V(G)$ and shortest-path distance $d$. For distinct vertices $u,v\\in V(G)$, define\n$$\nV_{uv}=\\{x\\in V(G)\\mid d(x,u)<d(x,v)\\},\\qquad\ng(u,v)=|V_{uv}|-|V_{vu}|.\n$$\nFor each vertex $u$, its security number is\n$$\ns(u)=\\min_{v\\in V(G)\\setminus\\{u\\}} g(u,v).\n$$\nThe security center $S(G)$ consists of all vertices that maximize $s$. If $S(G)=V(G)$, must $G$ be vertex transitive? That is, for every pair of vertices $u$ and $v$, must there be a graph automorphism $\\sigma$ with $\\sigma(u)=v$?",
+          "title": "Does a full security center imply vertex transitivity?",
+          "value": "The question asks whether equality of all security numbers forces the automorphism group of a connected graph to act transitively on the vertices."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有限简单连通无向图，顶点集为 $V(G)$，最短路距离为 $d$。对于不同的顶点 $u,v\\in V(G)$，定义\n$$\nV_{uv}=\\{x\\in V(G)\\mid d(x,u)<d(x,v)\\},\\qquad\ng(u,v)=|V_{uv}|-|V_{vu}|.\n$$\n顶点 $u$ 的安全数为\n$$\ns(u)=\\min_{v\\in V(G)\\setminus\\{u\\}} g(u,v).\n$$\n安全中心 $S(G)$ 是使 $s$ 取到最大值的全体顶点。若 $S(G)=V(G)$，问 $G$ 是否必为顶点传递图？也就是说，对任意顶点 $u$ 和 $v$，是否必存在图自同构 $\\sigma$ 使得 $\\sigma(u)=v$？",
+          "title": "安全中心覆盖全体顶点时，图必是顶点传递的吗？",
+          "value": "该问题询问连通图中各顶点的安全数都相等时，自同构群是否必在顶点集上传递地作用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dinesh Pandey",
+          "Kamal Lochan Patra"
+        ],
+        "locator": "Section Two, subsection Three. Question Two dot Fifteen on page four, with the security center definition on page three.",
+        "path": "README.md",
+        "prior_credit": "Dinesh Pandey and Kamal Lochan Patra posed the question. They credit the introduction of the security center to P. J. Slater in Maximin Facility Location.",
+        "revision": "9415fda906c0f4d6bd42fa6c51e54cd22e4a0f52",
+        "sha256": "a88b2c1082ef68ec9c4b883f2460cff15851938ab1c812a6315e608d5cb20217"
+      },
+      "state": "preparing",
+      "target_digest": "0b84afcd81dab9c561efed2f6738b4c0ce6dfb04cf60e708cf857f8ec199c162"
+    }
+  }
 }
